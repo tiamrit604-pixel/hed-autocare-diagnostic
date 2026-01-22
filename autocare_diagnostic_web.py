@@ -96,7 +96,8 @@ if st.button("DIAGNOSE"):
         }
         if os.path.exists(history_file):
             df_hist = pd.read_csv(history_file)
-            df_hist = df_hist.append(row, ignore_index=True)
+            df_hist = pd.concat([df_hist, pd.DataFrame([row])], ignore_index=True)
+
         else:
             df_hist = pd.DataFrame([row])
         df_hist.to_csv(history_file, index=False)
@@ -126,3 +127,4 @@ st.markdown("""
 © 2026 Amrit Tiwari. All rights reserved.  
 ⚠️ Results are indicative only and may be false; this tool is under testing.
 """)
+
